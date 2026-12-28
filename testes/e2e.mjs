@@ -176,6 +176,24 @@ console.log('5b. Tela cheia, evolução com várias sessões e poucos estímulos
   await b.close()
 }
 
+console.log('5c. Folhas em PDF')
+{
+  const { b, p } = await abrir({ prep: pref({ motor: 'nenhum', textoProprio: 'Atenção: coração, pão, "aspas" e números 25%. '.repeat(90) }) })
+  await p.evaluate(() => { location.hash = 'exercicios' }); await p.waitForSelector('.pdf')
+  const n = await p.locator('.pdf').count()
+  let certos = 0
+  for (let i = 0; i < n; i++) {
+    const [d] = await Promise.all([p.waitForEvent('download'), p.locator('.pdf').nth(i).click()])
+    await d.saveAs(path.join(fotos, 'pdf', d.suggestedFilename())); certos++
+  }
+  conferir('um PDF por exercício', certos === 23 && n === 23, `${certos} de ${n}`)
+  const [d] = await Promise.all([p.waitForEvent('download'), p.click('text=Baixar em PDF')]); await d.saveAs(path.join(fotos, 'pdf', d.suggestedFilename()))
+  await p.foto('16-exercicios-pdf')
+  await p.evaluate(() => { location.hash = 'estudio-discurso' }); const [e] = await Promise.all([p.waitForEvent('download'), p.click('text=Baixar em PDF')])
+  conferir('PDF pelo estúdio e do texto próprio', e.suggestedFilename() === 'retorica-discurso-de-abertura.pdf' && d.suggestedFilename() === 'retorica-seu-texto.pdf')
+  conferir('sem erros no console', p.erros.length === 0, p.erros.join(' | ').slice(0, 300)); await b.close()
+}
+
 console.log('6. Larguras')
 for (const [w, h] of [[320, 640], [768, 1024], [1920, 1080]]) {
   const { b, p } = await abrir({ largura: w, altura: h })

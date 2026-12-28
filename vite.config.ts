@@ -1,4 +1,5 @@
 /// <reference types="vitest/config" />
+import { fileURLToPath } from 'node:url'
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa'
@@ -6,6 +7,8 @@ import { VitePWA } from 'vite-plugin-pwa'
 // Caminhos relativos: o mesmo build funciona em qualquer endereço, inclusive usuario.github.io/repositorio/.
 export default defineConfig({
   base: './',
+  // Dependências opcionais do jsPDF, não usadas aqui.
+  resolve: { alias: Object.fromEntries(['html2canvas', 'dompurify', 'canvg'].map((n) => [n, fileURLToPath(new URL('./src/vazio.ts', import.meta.url))])) },
   plugins: [
     react(),
     VitePWA({
@@ -21,7 +24,7 @@ export default defineConfig({
         ],
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,png,woff2}'],
+        globPatterns: ['**/*.{js,css,html,png,woff2,ttf}'],
         globIgnores: ['vosk/**'],
         // O reconhecedor entra no cache só para quem o usa. O modelo já fica em IndexedDB.
         runtimeCaching: [{ urlPattern: /\/vosk\/vosk-worker\.js$/, handler: 'StaleWhileRevalidate', options: { cacheName: 'retorica-vosk' } }],

@@ -11,6 +11,7 @@ const TRACOS = {
   parar: <rect x="6.5" y="6.5" width="11" height="11" rx="2" fill="currentColor" />,
   tocar: <path d="M8 5.2v13.6L19 12z" fill="currentColor" />,
   descartar: <path d="M4.5 7h15M9.5 7V4.5h5V7M6.5 7l.8 12.5h9.4L17.5 7" />,
+  baixar: <path d="M12 4v11M7 10.5l5 5 5-5M5 20h14" />,
   expandir: <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" />,
   recolher: <path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" />,
   fechar: <path d="m6 6 12 12M18 6 6 18" />,

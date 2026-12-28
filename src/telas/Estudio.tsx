@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { mudar, preferencias, referencia, usePreferencias } from '../armazenamento/preferencias'
 import { MENSAGENS, verificarSuporte } from '../audio/captura'
 import { CartaoIndicador, Dialogo, Icone, marca, ORDEM, relogio } from '../componentes/basicos'
+import { BotaoPdf } from '../componentes/BotaoPdf'
 import { OpcoesDeTranscricao } from '../componentes/EscolhaDeTranscricao'
 import { Onda } from '../componentes/Onda'
 import { Teleprompter } from '../componentes/Teleprompter'
@@ -119,7 +120,7 @@ export function Estudio({ id }: { id?: string }) {
           {!p.poucosEstimulos && <label className="chave"><span>Orientações durante a gravação</span>
             <input type="checkbox" role="switch" checked={p.orientacoes !== 'desligadas'} onChange={(e) => mudar({ orientacoes: e.target.checked ? 'normais' : 'desligadas' })} /></label>}
           <p className="pequeno suave">Referência de velocidade para este treino: {min} a {max} palavras por minuto.</p>
-          {!ativo && s.fase === 'pronta' && <div className="fila"><a className="botao" href="#exercicios">Escolher um exercício</a></div>}
+          {!ativo && s.fase === 'pronta' && <div className="fila"><a className="botao" href="#exercicios">Escolher um exercício</a>{(ex.texto || ex.roteiro) && <BotaoPdf exercicio={ex} />}</div>}
         </section>
       </div>
 

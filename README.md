@@ -42,6 +42,7 @@ npm run e2e       # teste completo no Chrome (use CHROME=/caminho/do/chrome se p
 | Orientações durante a gravação | Sim, com quatro frequências |
 | Teleprompter por voz, automático ou manual, com tela cheia | Sim |
 | 23 exercícios em três níveis, treino livre e texto próprio | Sim |
+| Folha de treino em PDF, em cada exercício e no texto próprio | Sim, gerada no aparelho |
 | Relatório, histórico, metas e comparação entre sessões | Sim, em IndexedDB |
 | Uso sem internet e instalação (PWA) | Sim, depois da primeira visita |
 | Avaliação fonema a fonema direto no áudio | Não. Depende de serviço externo, ver `docs/ARQUITETURA.md` |
@@ -80,6 +81,6 @@ Cuidados conhecidos:
 
 - [vosk-browser](https://github.com/ccoreilly/vosk-browser) e modelo `vosk-model-small-pt-0.3`, da Alpha Cephei. Apache 2.0, cópia em `public/vosk`.
 - Fonte Manrope, SIL Open Font License.
-- React, Vite, idb e vite-plugin-pwa, licenças de código aberto.
+- React, jsPDF, Vite, idb e vite-plugin-pwa, licenças de código aberto.
 - Amostras de teste geradas com a voz Faber do Piper (CC0).
 - A logomarca Retórica pertence ao seu titular.

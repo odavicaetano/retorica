@@ -1,7 +1,8 @@
 import { useState } from 'react'
 import { mudar, usePreferencias } from '../armazenamento/preferencias'
 import { Fichas, MarcaNivel } from '../componentes/basicos'
-import { EXERCICIOS, NOME_AREA } from '../dados/exercicios'
+import { BotaoPdf } from '../componentes/BotaoPdf'
+import { EXERCICIOS, NOME_AREA, textoPersonalizado } from '../dados/exercicios'
 import type { Area, Nivel } from '../dominio/tipos'
 import { separarPalavras } from '../fonetica/portugues'
 import { ir } from '../rotas'
@@ -26,7 +27,7 @@ export function Exercicios({ filtro }: { filtro?: string }) {
           <section key={a} className="grupo">
             <h2>{NOME_AREA[a]}</h2>
             {lista.length ? <ul className="lista">{lista.map((e) => (
-              <li key={e.id}><a className="item" href={`#estudio-${e.id}`}><span><h3>{e.titulo}</h3><span className="suave">{e.modalidade}</span></span><MarcaNivel nivel={e.nivel} /></a></li>
+              <li key={e.id} className="com-pdf"><a className="item" href={`#estudio-${e.id}`}><span><h3>{e.titulo}</h3><span className="suave">{e.modalidade}</span></span><MarcaNivel nivel={e.nivel} /></a><BotaoPdf exercicio={e} curto /></li>
             ))}</ul> : <p className="suave">Nenhum exercício neste nível. Escolha outro nível para ver mais.</p>}
           </section>
         )
@@ -37,7 +38,8 @@ export function Exercicios({ filtro }: { filtro?: string }) {
           <textarea value={textoProprio} maxLength={12000} onChange={(e) => mudar({ textoProprio: e.target.value })} placeholder="Escreva ou cole aqui" /></label>
         <div className="fila" style={{ justifyContent: 'space-between' }}>
           <span className="suave">{n ? `${n} palavras, cerca de ${Math.max(1, Math.round(n / 135))} min de leitura` : 'O texto fica guardado só neste aparelho.'}</span>
-          <button className="botao cheio" disabled={n < 3} onClick={() => ir('estudio-personalizado')}>Ler no estúdio</button>
+          <span className="fila"><BotaoPdf exercicio={textoPersonalizado(textoProprio)} disabled={n < 3} />
+            <button className="botao cheio" disabled={n < 3} onClick={() => ir('estudio-personalizado')}>Ler no estúdio</button></span>
         </div>
       </section>
       <section className="grupo"><h2>Livre</h2><ul className="lista"><li><a className="item" href="#estudio"><span><h3>Treinamento livre</h3><span className="suave">Fale sobre qualquer assunto e receba uma análise geral</span></span></a></li></ul></section>
